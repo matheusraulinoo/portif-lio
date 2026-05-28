@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rauli's Portifólio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'DM Serif Display';
+      }
+
+      /* ============================================
+         VARIÁVEIS DE COR — tema claro (padrão)
+         ============================================ */
+      :root {
+        --cor-fundo: #fafafa;
+        --cor-texto: #171717;
+        --cor-texto-suave: #525252;
+        --cor-texto-fraco: #a3a3a3;
+        --cor-borda: #e5e5e5;
+      }
+
+      /* ============================================
+         VARIÁVEIS DE COR — tema escuro
+         Quando o <body> tiver a classe "escuro",
+         essas cores substituem as de cima.
+         ============================================ */
+      body.escuro {
+        --cor-fundo: #222020;
+        --cor-texto: #fafafa;
+        --cor-texto-suave: #d9d1d1;
+        --cor-texto-fraco: #b5abab;
+        --cor-borda: #615d5d;
+      }
+
+      /* ============================================
+         BASE — body
+         ============================================ */
+      body {
+        font-family: Inter, sans-serif;
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--cor-texto-suave);
+        background: var(--cor-fundo);
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+
+      /* ============================================
+         LAYOUT
+         ============================================ */
+      .pagina {
+        max-width: 576px;
+        margin: 0 auto;
+        padding: 64px 24px 96px;
+      }
+
+      /* ============================================
+         BOTÃO DE TEMA
+         ============================================ */
+      .btn-tema {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: 1px solid var(--cor-borda);
+        border-radius: 8px;
+        background: var(--cor-fundo);
+        color: var(--cor-texto-suave);
+        transition:
+          background 0.3s,
+          border-color 0.3s,
+          color 0.3s;
+      }
+
+      .btn-tema:hover {
+        color: var(--cor-texto);
+      }
+
+      /* Mostra/esconde sol e lua dependendo do tema */
+      .icone-lua {
+        display: none;
+      }
+      .icone-sol {
+        display: block;
+      }
+
+      body.escuro .icone-lua {
+        display: block;
+      }
+      body.escuro .icone-sol {
+        display: none;
+      }
+
+      /* ============================================
+         INTRO — avatar + nome
+         ============================================ */
+      .identidade {
+        
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .avatar {
+        width: 315px;
+        height: 315px;
+        border-radius: 50%;
+        border: 1px solid var(--cor-borda);
+        object-fit: cover;
+        transition: border-color 0.3s;
+        margin-right: 0px;
+      }
+
+      .nome {
+        font-size: 50px;
+        font-weight: 600;
+        color: var(--cor-texto);
+        transition: color 0.3s;
+      }
+
+      .cargo {
+        font-size: 20px;
+        color: var(--cor-texto-fraco);
+        transition: color 0.3s;
+      }
+
+      /* ============================================
+         SOBRE
+         ============================================ */
+      .sobre {
+        margin-bottom: 64px;
+      }
+
+      .sobre p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* ============================================
+         LINKS
+         ============================================ */
+      a {
+        color: var(--cor-texto);
+        text-underline-offset: 3px;
+        text-decoration-color: var(--cor-borda);
+        transition: opacity 0.2s;
+        
+      }
+
+      a:hover {
+        opacity: 0.6;
+      }
+
+      em {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-style: italic;
+        color: var(--cor-texto);
+      }
+
+      /* ============================================
+         SEÇÕES
+         ============================================ */
+      .secao {
+        margin-bottom: 64px;
+      }
+
+      .secao-titulo {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--cor-texto);
+        margin-bottom: 16px;
+        transition: color 0.3s;
+      }
+
+      .lista {
+        list-style: none;
+      }
+
+      /* ============================================
+         ITENS
+         ============================================ */
+      .item {
+        border-top: 1px solid var(--cor-borda);
+        padding: 16px 0;
+        transition: border-color 0.3s;
+      }
+
+      .item:last-child {
+        border-bottom: 1px solid var(--cor-borda);
+      }
+
+      .item-topo {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 8px;
+      }
+
+      .item-nome {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--cor-texto);
+        transition: color 0.3s;
+      }
+
+      .item-nome-suave {
+        font-weight: 400;
+        color: var(--cor-texto-suave);
+      }
+
+      .item-data {
+        font-size: 12px;
+        color: var(--cor-texto-fraco);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.3s;
+      }
+
+      .item-descricao {
+        font-size: 16px;
+        color: var(--cor-texto-suave);
+      }
+
+      .item-link {
+        display: block;
+        text-decoration: none;
+      }
+
+      .item-link:hover {
+        opacity: 0.6;
+      }
+
+      .item-link .item-nome {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--cor-borda);
+      }
+
+      /* ============================================
+         RODAPÉ
+         ============================================ */
+      .rodape {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 80px;
+        padding-top: 24px;
+        border-top: 1px solid var(--cor-borda);
+        transition: border-color 0.3s;
+      }
+
+      .rodape-dominio {
+        font-size: 12px;
+        color: var(--cor-texto-fraco);
+        text-decoration: none;
+      }
+
+      .rodape-marca {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 20px;
+        font-style: italic;
+        color: var(--cor-texto-fraco);
+        opacity: 0.5;
+      }
+
+      /* ============================================
+         RESPONSIVO
+         ============================================ */
+      @media (max-width: 480px) {
+        .item-topo {
+          flex-direction: column;
+          gap: 4px;
+        }
+      }
+      
+    </style>
+  </head>
+
+  <body>
+    <!-- Botão de troca de tema -->
+    <button class="btn-tema" aria-label="Trocar tema" onclick="alternarTema()">
+      <!-- Sol — aparece no tema claro -->
+      <img
+        class="icone-sol"
+        src="sol.svg"
+        width="16"
+        height="16"
+        alt=""
+      />
+
+      <!-- Lua — aparece no tema escuro -->
+      <img
+        class="icone-lua"
+        src="lua.svg"
+        width="16"
+        height="16"
+        alt=""
+      />
+    </button>
+
+    <main class="pagina">
+      <!-- Intro: avatar + nome -->
+      <section class="sobre">
+        <header class="identidade">
+          <img
+            class="avatar"
+            src="avatar.jpeg"
+            alt="Matheus Raulino"
+            width="48"
+            height="48"
+            style="margin-left: 110px;"
+            
+          />
+          <br><br>
+          <div>
+            <p class="nome" style="margin-left: 80px;">Matheus Raulino</p>
+            <br><br>
+            <p class="cargo" style="margin-left: 220px;">CS Student</p>
+            <br><br>
+            <p>Hello, my name is Matheus Raulino and I am a first-year Computer Science student at CESAR School. I am interested in frontend development and game development.</p>
+            <br><br>
+            <nav class="menu" style="display: flex; gap: 70px; margin-left: 70px;">
+                <a href="formação.html" >Projects</a>
+                <a href="habilidades.html">Developed skills</a>
+                <a href="certificados.html">Certificates</a>
+            </nav>
+            
+          </div>
+        </header>
+        <main></main>
+        <script>
+            function alternarTema() {
+            document.body.classList.toggle("escuro");
+            }
+        </script>
